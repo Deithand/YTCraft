@@ -1,6 +1,7 @@
 # settings.py
 
 class Settings:
+    VERSION = "1.0.0"
     WINDOW_SIZE = "800x600"
     BUTTON_HOVER_COLOR = "#2B2B2B"
     BUTTON_NORMAL_COLOR = "#1F1F1F"

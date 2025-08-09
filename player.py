@@ -17,7 +17,7 @@ from utils import format_time
 class YouTubePlayer:
     def __init__(self):
         self.window = ctk.CTk()
-        self.window.title("YouTube Player")
+        self.window.title(f"YouTube Player v{Settings.VERSION}")
         self.window.geometry(Settings.WINDOW_SIZE)
         ctk.set_appearance_mode(Settings.THEME)
 
@@ -225,7 +225,7 @@ class YouTubePlayer:
 
         ctk.CTkLabel(
             about_window,
-            text="Version 1.0\n\nA simple YouTube player built with Python\nusing CustomTkinter and yt-dlp"
+            text=f"Version {Settings.VERSION}\n\nA simple YouTube player built with Python\nusing CustomTkinter and yt-dlp"
         ).pack(pady=10)
 
     def change_theme(self, theme):
