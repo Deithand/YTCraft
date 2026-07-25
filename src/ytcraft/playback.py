@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import os
 
-import vlc
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from .models import PlaybackState
@@ -21,6 +20,9 @@ class PlaybackService(QObject):
     def __init__(self, parent: QObject | None = None):
         super().__init__(parent)
         try:
+            import vlc
+
+            self.vlc = vlc
             self.instance = vlc.Instance("--no-video-title-show", "--quiet")
             self.player = self.instance.media_player_new()
         except Exception as exc:
@@ -76,7 +78,7 @@ class PlaybackService(QObject):
         if subtitle is None:
             self.player.video_set_spu(-1)
         else:
-            self.player.add_slave(vlc.MediaSlaveType.subtitle, subtitle.url, True)
+            self.player.add_slave(self.vlc.MediaSlaveType.subtitle, subtitle.url, True)
 
     def toggle(self) -> None:
         if not self.info:
@@ -117,9 +119,9 @@ class PlaybackService(QObject):
         self.state.playing = bool(self.player.is_playing())
         self.state_changed.emit(self.state)
         current_state = self.player.get_state()
-        if current_state == vlc.State.Ended:
+        if current_state == self.vlc.State.Ended:
             self.ended.emit()
-        elif current_state == vlc.State.Error:
+        elif current_state == self.vlc.State.Error:
             self.error.emit("VLC playback error")
 
     def close(self) -> None:
@@ -127,4 +129,3 @@ class PlaybackService(QObject):
         self.player.stop()
         self.player.release()
         self.instance.release()
-
